@@ -27,24 +27,33 @@ jobs:
         run: make html
         working-directory: help
 
+      # Pass the tag and secrets to scripts through env. An expression written directly
+      # in a script is pasted in as code, so a crafted tag name could run commands.
       - name: Create GitHub Release
         run: |
-          gh release view ${{ github.ref_name }} >/dev/null 2>&1 || \
-          gh release create ${{ github.ref_name }} --generate-notes
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || \
+          gh release create "$RELEASE_TAG" --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
 
       - name: Remove stale release assets from a previous failed run
         run: |
-          for asset in $(gh release view ${{ github.ref_name }} --json assets --jq '.assets[].name'); do
-            gh release delete-asset ${{ github.ref_name }} "$asset" -y
+          for asset in $(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name'); do
+            gh release delete-asset "$RELEASE_TAG" "$asset" -y
           done
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
 
       - name: Release
         run: |
-          qgis-plugin-ci release ${{ github.ref_name }} \
-            --github-token ${{ secrets.GITHUB_TOKEN }} \
-            --qgis-token ${{ secrets.QGIS_PLUGIN_TOKEN }} \
+          # ":?" stops the step if the secret is not set.
+          qgis-plugin-ci release "$RELEASE_TAG" \
+            --github-token "$GITHUB_TOKEN" \
+            --qgis-token "${QGIS_PLUGIN_TOKEN:?}" \
             --allow-uncommitted-changes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QGIS_PLUGIN_TOKEN: ${{ secrets.QGIS_PLUGIN_TOKEN }}

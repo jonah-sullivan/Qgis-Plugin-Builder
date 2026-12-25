@@ -20,13 +20,23 @@ jobs:
         run: pip install qgis-plugin-ci
 
       - name: Deploy plugin
+        # Pass the tag and secrets through env. An expression written directly in
+        # the script is pasted in as code, so a crafted tag name could run commands.
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QGIS_PLUGIN_TOKEN: ${{ secrets.QGIS_PLUGIN_TOKEN }}
+          # For username/password auth, replace QGIS_PLUGIN_TOKEN with:
+          # OSGEO_USER: ${{ secrets.OSGEO_USER }}
+          # OSGEO_PASSWORD: ${{ secrets.OSGEO_PASSWORD }}
         run: |
           # Token auth (recommended) — create token at https://plugins.qgis.org/plugins/<package_name>/tokens/create/
-          qgis-plugin-ci release ${{ github.ref_name }} \
-            --github-token ${{ secrets.GITHUB_TOKEN }} \
-            --qgis-token ${{ secrets.QGIS_PLUGIN_TOKEN }}
+          # ":?" stops the step if the secret is not set.
+          qgis-plugin-ci release "$RELEASE_TAG" \
+            --github-token "$GITHUB_TOKEN" \
+            --qgis-token "${QGIS_PLUGIN_TOKEN:?}"
           # Alternative: replace the above command with username/password auth:
-          # qgis-plugin-ci release ${{ github.ref_name }} \
-          #   --github-token ${{ secrets.GITHUB_TOKEN }} \
-          #   --osgeo-username ${{ secrets.OSGEO_USER }} \
-          #   --osgeo-password ${{ secrets.OSGEO_PASSWORD }}
+          # qgis-plugin-ci release "$RELEASE_TAG" \
+          #   --github-token "$GITHUB_TOKEN" \
+          #   --osgeo-username "${OSGEO_USER:?}" \
+          #   --osgeo-password "${OSGEO_PASSWORD:?}"

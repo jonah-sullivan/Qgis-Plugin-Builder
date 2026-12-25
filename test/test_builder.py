@@ -250,6 +250,19 @@ def test_prepare_qgis_plugin_ci(builder, spec):
     assert "fake_module" in content
 
 
+def test_github_release_workflow_has_no_expressions_in_script(builder, spec):
+    """The deploy script reads the tag and secrets from env, not from ${{ }}.
+
+    GitHub pastes ${{ }} values into a script before the shell parses it, so a
+    tag name written that way could run commands.
+    """
+    builder._prepare_qgis_plugin_ci(spec)
+    workflow = builder.plugin_path / ".github" / "workflows" / "release.yml"
+    script = workflow.read_text(encoding="utf-8").split("run: |", 1)[1]
+    assert 'qgis-plugin-ci release "$RELEASE_TAG"' in script
+    assert "${{" not in script
+
+
 def test_prepare_results_html_with_qgis_plugin_ci(builder, spec):
     """_prepare_results_html includes CI/CD steps when gen_qgis_plugin_ci is True."""
     spec.gen_qgis_plugin_ci = True
