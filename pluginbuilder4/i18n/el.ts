@@ -33,6 +33,30 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation>Εργαλείο δημιουργίας προσθηκών QGIS - {}</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία του καταλόγου του προσθέτου:
+{}
+
+{}</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation>Η δημιουργία του προσθέτου απέτυχε. Αυτό το πρόσθετο είναι ελλιπές:
+{}
+Διαγράψτε αυτόν τον φάκελο και δοκιμάστε ξανά.
+
+{}</translation>
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -67,8 +91,8 @@ p, li { white-space: pre-wrap; }
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the python module name for your plugin. It should be lower case
 underscore separated e.g. photo_linker.</source>
-        <translation>Αυτό είναι το όνομα της μονάδας python για την προσθήκη σας. Θα πρέπει να είναι πεζό
-υπογράμμιση διαχωρισμένη π.χ. photo_linker.</translation>
+        <translation>Αυτό είναι το όνομα της ενότητας Python για το πρόσθετό σας.
+Χρησιμοποιήστε πεζά γράμματα και χωρίστε τις λέξεις με κάτω παύλες, π.χ. photo_linker.</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -80,9 +104,8 @@ underscore separated e.g. photo_linker.</source>
         <source>A one-liner description of the plugin that appears in the Plugin
 Manager e.g. "The photo linker plugin lets you link photos to
 points."</source>
-        <translation>Μια περιγραφή μιας γραμμής της προσθήκης που εμφανίζεται στην προσθήκη
-Διευθυντής π.χ. "Η προσθήκη Photo linker σάς επιτρέπει να συνδέσετε φωτογραφίες με
-βαθμούς."</translation>
+        <translation>Περιγραφή του προσθέτου σε μία γραμμή, που εμφανίζεται στη Διαχείριση προσθέτων,
+π.χ. «Το πρόσθετο Photo Linker σάς επιτρέπει να συνδέετε φωτογραφίες με σημεία.»</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -109,7 +132,7 @@ Acme Corp.</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Class name</source>
-        <translation>Όνομα τάξης</translation>
+        <translation>Όνομα κλάσης</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -155,8 +178,8 @@ Acme Corp.</translation>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the name for your plugin that will be displayed in the QGIS
 Plugin Manager and the Plugins menu e.g. Photo Linker</source>
-        <translation>Αυτό είναι το όνομα για το πρόσθετό σας που θα εμφανίζεται στο QGIS
-Plugin Manager και το μενού Plugins π.χ. Σύνδεση φωτογραφιών</translation>
+        <translation>Αυτό είναι το όνομα του προσθέτου σας που θα εμφανίζεται στη Διαχείριση
+προσθέτων του QGIS και στο μενού προσθέτων, π.χ. Σύνδεση φωτογραφιών</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -171,9 +194,9 @@ Plugin Manager και το μενού Plugins π.χ. Σύνδεση φωτογρ
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
+https://semver.org) e.g. 0.1.1</source>
         <translation>Η έκδοση αυτής της προσθήκης που χρησιμοποιεί σημασιολογική έκδοση (βλ
-http://semver.org) π.χ. 0.1.1</translation>
+https://semver.org) π.χ. 0.1.1</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -220,7 +243,7 @@ It should be in CamelCase e.g. PhotoLinker.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>About</source>
-        <translation>Για</translation>
+        <translation>Σχετικά</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -406,7 +429,7 @@ It should be in CamelCase e.g. PhotoLinker.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Project slug:</source>
-        <translation>Σάλιαγκας έργου:</translation>
+        <translation>Slug έργου:</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -477,20 +500,292 @@ It should be in CamelCase e.g. PhotoLinker.</source>
         <source>Helper scripts</source>
         <translation type="vanished">Βοηθητικά σενάρια</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation>Έλεγχος τύπων</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation>Προσθέστε το QGIS_PLUGIN_TOKEN ως μυστικό (secret) (αποκτήστε το από plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/, αφού καταχωριστεί το πρόσθετό σας): GitHub → Settings → Secrets and variables → Actions, ή GitLab → Settings → CI/CD → Variables.</translation>
+    </message>
 </context><context>
     <name>ResultsDialogBase</name>
     <message>
         <source>Plugin Builder Results</source>
-        <translation type="vanished">Αποτελέσματα του Plugin Builder</translation>
+        <translation>Αποτελέσματα του Plugin Builder</translation>
     </message>
 </context><context>
     <name>dlgSelectTags</name>
     <message>
         <source>Select Tags</source>
-        <translation type="vanished">Επιλέξτε Ετικέτες</translation>
+        <translation>Επιλέξτε Ετικέτες</translation>
     </message>
     <message>
         <source>Select one or more tags</source>
-        <translation type="vanished">Επιλέξτε μία ή περισσότερες ετικέτες</translation>
+        <translation>Επιλέξτε μία ή περισσότερες ετικέτες</translation>
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation>Το όνομα που θα εμφανίζεται ως ομάδα στην εργαλειοθήκη (π.χ. Πάροχος παραδείγματος).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation>π.χ. Πάροχος παραδείγματος</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation>Περιγραφή παρόχου</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation>Ομάδα αλγορίθμων</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation>Όνομα παρόχου</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation>Το όνομα που θα βλέπει ο χρήστης στην εργαλειοθήκη (π.χ. Δημιουργία αντιγράφου επιπέδου).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation>π.χ. Δημιουργία αντιγράφου επιπέδου</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation>Ο κλάδος της εργαλειοθήκης κάτω από τον οποίο θα εμφανίζεται ο αλγόριθμος (π.χ. Αλγόριθμοι για διανυσματικά επίπεδα).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation>π.χ. Αλγόριθμοι για διανυσματικά επίπεδα</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation>Το πλήρες όνομα του παρόχου (π.χ. Αλγόριθμοι παραδείγματος).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation>π.χ. Αλγόριθμοι παραδείγματος</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation>Όνομα αλγορίθμου</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation>Μενού</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation>Επιλέξτε το κύριο μενού όπου θα βρίσκεται το πρόσθετό σας</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation>Κείμενο για το στοιχείο μενού</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation>Το κείμενο που θα εμφανίζεται στο μενού κάτω από το όνομα του προσθέτου σας
+(π.χ. Σύνδεση φωτογραφιών με σημεία).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation>π.χ. Σύνδεση φωτογραφιών με σημεία</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation>Περιοχή προσάρτησης widget</translation>
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation>Παράγω</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation>Επόμενο &gt;</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation>Λείπει ο οργανισμός GitHub</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation>Εισαγάγετε τον οργανισμό ή το όνομα χρήστη σας στο GitHub.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation>Λείπει ο χώρος ονομάτων GitLab</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation>Εισαγάγετε την ομάδα ή το όνομα χρήστη σας στο GitLab.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation>Λείπει το slug του έργου</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation>Εισαγάγετε το όνομα του αποθετηρίου (slug του έργου).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation>Λείπουν ορισμένα υποχρεωτικά πεδία. Συμπληρώστε τη φόρμα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation>Οι αριθμοί έκδοσης πρέπει να είναι αριθμητικοί.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation>Η ελάχιστη έκδοση QGIS πρέπει να είναι μικρότερη από τη μέγιστη.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation>Το όνομα της κλάσης μπορεί να περιέχει μόνο χαρακτήρες ASCII· το όνομα τροποποιήθηκε αυτόματα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation>Το όνομα της κλάσης πρέπει να είναι σε CamelCase. Δεν επιτρέπονται κενά· το όνομα τροποποιήθηκε αυτόματα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>Το όνομα της κλάσης μπορεί να περιέχει μόνο γράμματα, αριθμούς και κάτω παύλες· το όνομα τροποποιήθηκε αυτόματα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation>Το όνομα της κλάσης δεν μπορεί να αρχίζει με αριθμό.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>Το όνομα της ενότητας μπορεί να περιέχει μόνο γράμματα, αριθμούς και κάτω παύλες· το όνομα τροποποιήθηκε αυτόματα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation>Το όνομα της ενότητας δεν μπορεί να αρχίζει με αριθμό.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation>Το {} είναι δεσμευμένη λέξη της Python και δεν μπορεί να χρησιμοποιηθεί ως όνομα.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation>Πληροφορίες που λείπουν ή δεν είναι έγκυρες</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation>Λείπει το κείμενο «Σχετικά»</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation>Εισαγάγετε μερικές λεπτομέρειες για το πρόσθετό σας (σκοπός, λειτουργία, απαιτήσεις κ.λπ.).
+
+Μπορείτε να τις αλλάξετε αργότερα επεξεργαζόμενοι την καταχώριση 'about' στο αρχείο metadata.txt που δημιουργήθηκε.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation>Λείπει η παρακολούθηση σφαλμάτων/το αποθετήριο</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation>Η παρακολούθηση σφαλμάτων και το αποθετήριο είναι πλέον υποχρεωτικά. Μπορείτε να εισαγάγετε εδώ προσωρινές τιμές, αλλά θα χρειαστείτε έγκυρες πριν υποβάλετε το πρόσθετό σας στο αποθετήριο προσθέτων του QGIS.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation>Μη έγκυρες διευθύνσεις URL</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation>Οι διευθύνσεις URL της παρακολούθησης σφαλμάτων και του αποθετηρίου πρέπει να αρχίζουν με https://. Χρησιμοποιήστε πλήρη διεύθυνση URL.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation>Επιλέξτε τον Κατάλογο για την προσθήκη σας</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation>Αυτός ο φάκελος υπάρχει ήδη. Επιλέξτε άλλον κατάλογο εξόδου ή επιστρέψτε και αλλάξτε το όνομα της ενότητας.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation>Επιλέξτε έναν κατάλογο εξόδου.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation>Ο κατάλογος εξόδου δεν υπάρχει.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation>Ο κατάλογος εξόδου προστατεύεται από εγγραφή.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation>Ο φάκελος {} υπάρχει ήδη.
+Επιλέξτε άλλον κατάλογο εξόδου ή επιστρέψτε και αλλάξτε το όνομα της ενότητας.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
     </message>
 </context></TS>

@@ -22,6 +22,7 @@
 
 # Import Python stuff
 import configparser
+import html
 import shutil
 from pathlib import Path
 from string import Template
@@ -83,15 +84,18 @@ class PluginBuilder:
         )
         self.plugin_builder_path = Path(__file__).parent
 
-        locale = QLocale(QgsApplication.locale())
-        locale_path = self.plugin_builder_path / "i18n" / f"{locale.name()[:2]}.qm"
-        if locale_path.exists():
-            # Kept on self: installTranslator() doesn't keep the translator
-            # alive, so a local variable would be garbage collected and the
-            # translations would silently disappear
-            self.translator = QTranslator()
-            self.translator.load(str(locale_path))
-            QCoreApplication.installTranslator(self.translator)
+        # Try the full locale first (pt_BR), then the language alone (pt)
+        locale_name = QLocale(QgsApplication.locale()).name()
+        for name in (locale_name, locale_name.split("_")[0]):
+            locale_path = self.plugin_builder_path / "i18n" / f"{name}.qm"
+            if locale_path.exists():
+                # Kept on self: installTranslator() doesn't keep the translator
+                # alive, so a local variable would be garbage collected and the
+                # translations would silently disappear
+                self.translator = QTranslator()
+                self.translator.load(str(locale_path))
+                QCoreApplication.installTranslator(self.translator)
+                break
 
         # class members
         self.action: QAction | None = None
@@ -362,9 +366,7 @@ class PluginBuilder:
         template = Template(content)
         result_map = {
             **specification.template_map,
-            "PluginDir": self.plugin_path,
             "TemplateModuleName": template_module_name,
-            "UserPluginDir": self.user_plugin_dir,
         }
         popped = template.safe_substitute(result_map)
         # write the results info to the README txt file
@@ -448,26 +450,31 @@ class PluginBuilder:
     def _prepare_results_html(
         self, specification: PluginSpecification
     ) -> tuple[str, str]:
-        """Prepare results README.html file.
+        """Write README.html and return the HTML for the results dialog.
+
+        Both are rendered from results.tmpl. Only the dialog shows where the
+        plugin and the QGIS plugin directory are: README.html is usually
+        committed and published with the plugin, and those paths normally
+        contain the user's account name.
 
         :param specification: Specification instance containing template
             replacement keys/values.
         :type specification: PluginSpecification
 
-        :returns: A tuple of the results HTML, which run() also shows in the
-            results dialog, and the plugin's module name.
+        :returns: A tuple of the HTML that run() shows in the results dialog,
+            and the plugin's module name.
         """
         template_module_name = str(specification.template_map["TemplateModuleName"])
         content = (self.shared_dir / "results.tmpl").read_text(encoding="utf-8")
         template = Template(content)
-        ui_file = str(specification.template_map.get("TemplateUiFiles", ""))
-        what_next = (
-            self.template.what_next_items_html(
-                self.plugin_path, template_module_name, ui_file
-            )
-            if self.template is not None
-            else ""
-        )
+        # Everything filled into the HTML is escaped, so that markup in the
+        # class name or in a folder name is shown as text
+        values = {
+            key: html.escape(str(value))
+            for key, value in specification.template_map.items()
+        }
+        module_name = values["TemplateModuleName"]
+        ui_file = values.get("TemplateUiFiles", "")
         qpci_steps = ""
         if specification.gen_qgis_plugin_ci:
             qpci_steps += (
@@ -479,7 +486,7 @@ class PluginBuilder:
                 " plugins.qgis.org)\n"
                 "    <li>Add <b>QGIS_PLUGIN_TOKEN</b> as a repository secret"
                 " (get it at plugins.qgis.org/plugins/"
-                + template_module_name
+                + module_name
                 + "/tokens/create/): "
                 "GitHub &rarr; Settings &rarr; Secrets and variables &rarr; Actions\n"
                 "    <li>Create a GitHub Release to trigger the automated"
@@ -495,22 +502,43 @@ class PluginBuilder:
                 " plugins.qgis.org)\n"
                 "    <li>Add <b>QGIS_PLUGIN_TOKEN</b> as a CI/CD variable"
                 " (get it at plugins.qgis.org/plugins/"
-                + template_module_name
+                + module_name
                 + "/tokens/create/): "
                 "GitLab &rarr; Settings &rarr; CI/CD &rarr; Variables\n"
                 "    <li>Push a git tag to trigger the release pipeline\n"
             )
-        result_map = {
-            **specification.template_map,
-            "PluginDir": self.plugin_path,
-            "TemplateModuleName": template_module_name,
-            "UserPluginDir": self.user_plugin_dir,
-            "TemplateWhatNextItems": what_next,
-            "TemplateQgisPluginCiSteps": qpci_steps,
-        }
-        results_popped = template.safe_substitute(result_map)
-        # write the results info to the README HTML file
-        (self.plugin_path / "README.html").write_text(results_popped, encoding="utf-8")
+
+        def render(
+            plugin_location: str, user_plugin_location: str, link_prefix: str
+        ) -> str:
+            what_next = (
+                self.template.what_next_items_html(link_prefix, module_name, ui_file)
+                if self.template is not None
+                else ""
+            )
+            return template.safe_substitute(
+                {
+                    **values,
+                    "PluginLocation": plugin_location,
+                    "UserPluginLocation": user_plugin_location,
+                    "TemplateWhatNextItems": what_next,
+                    "TemplateQgisPluginCiSteps": qpci_steps,
+                }
+            )
+
+        # write the results info to the README HTML file, without local paths
+        readme = render(
+            "<b>the folder that contains this file</b>",
+            "<b>the python/plugins folder in your QGIS user profile</b>",
+            link_prefix="",
+        )
+        (self.plugin_path / "README.html").write_text(readme, encoding="utf-8")
+
+        results_popped = render(
+            folder_link(self.plugin_path),
+            folder_link(self.user_plugin_dir),
+            link_prefix=html.escape(f"file:///{self.plugin_path}/"),
+        )
         return results_popped, template_module_name
 
     def _create_plugin_directory(self) -> bool:
@@ -760,10 +788,17 @@ class PluginBuilder:
             )
 
 
+def folder_link(folder: Path | str) -> str:
+    """Return an HTML link that shows a local folder's path and opens it."""
+    path = html.escape(str(folder))
+    return f'<a href="file:///{path}"><b>{path}</b></a>'
+
+
 def copy(source: Path, destination: Path) -> None:
     """Copy a file or a whole directory tree, overwriting existing files.
 
-    The parent folders of destination are created if needed.
+    The parent folders of destination are created if needed. __pycache__
+    folders are skipped: their files contain the absolute path of the source.
 
     :param source: Source file or directory.
     :type source: Path
@@ -774,7 +809,12 @@ def copy(source: Path, destination: Path) -> None:
     :raises OSError: If the source is missing or the copy fails.
     """
     if source.is_dir():
-        shutil.copytree(source, destination, dirs_exist_ok=True)
+        shutil.copytree(
+            source,
+            destination,
+            ignore=shutil.ignore_patterns("__pycache__"),
+            dirs_exist_ok=True,
+        )
     else:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)

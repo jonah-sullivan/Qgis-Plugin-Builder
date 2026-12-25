@@ -23,7 +23,7 @@
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ...qgis_dirs import deployment_dir
+from ...qgis_dirs import makefile_deployment_dir
 from ..plugin_template import PluginTemplate
 
 if TYPE_CHECKING:
@@ -52,7 +52,7 @@ class ProcessingProviderPluginTemplate(PluginTemplate):
         provider_descr: str = frame.provider_descr_text.text()
         return {
             # Makefile
-            "TemplateQGISDir": str(deployment_dir),
+            "TemplateQGISDir": makefile_deployment_dir,
             "TemplatePyFiles": (
                 f"{specification.module_name}_algorithm.py "
                 f"{specification.module_name}_provider.py"
@@ -68,14 +68,14 @@ class ProcessingProviderPluginTemplate(PluginTemplate):
         }
 
     def what_next_items_html(
-        self, plugin_path: Path, module_name: str, ui_file: str
+        self, link_prefix: str, module_name: str, ui_file: str
     ) -> str:
         algo_file = f"{module_name}_algorithm.py"
         return (
             f"    <li>Test the plugin by enabling it in the QGIS plugin manager"
             f" and enabling the provider in the Processing Options\n"
             f"    <li>Customize it by editing the implementation file"
-            f' <a href="file:///{plugin_path}/{algo_file}"><b>{algo_file}</b></a>'
+            f' <a href="{link_prefix}{algo_file}"><b>{algo_file}</b></a>'
         )
 
     def template_files(self, specification: "PluginSpecification") -> dict[str, str]:

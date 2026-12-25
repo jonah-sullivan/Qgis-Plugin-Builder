@@ -89,7 +89,7 @@ changelog=3.6.0 2026-11-22
       * Check for valid URL format for tracker and repository
     3.0.3 2018-02-23: Redesign of UI to allow better editing prior to generation.
 
-homepage=http://jonah-sullivan.github.io/Qgis-Plugin-Builder
+homepage=https://jonah-sullivan.github.io/Qgis-Plugin-Builder
 tracker=https://github.com/jonah-sullivan/Qgis-Plugin-Builder/issues
 repository=https://github.com/jonah-sullivan/Qgis-Plugin-Builder
 tags=development

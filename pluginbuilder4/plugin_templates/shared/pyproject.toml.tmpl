@@ -16,6 +16,10 @@ ignore = [
     "N815",  # Qt signal names follow camelCase conventions
 ]
 
+[tool.ruff.lint.isort]
+# Keeps the plugin's own imports below the third-party ones, whatever its name
+known-first-party = ["${TemplateModuleName}"]
+
 [tool.pytest.ini_options]
 testpaths = ["test"]
 # pytest-qgis reads QGIS_PREFIX_PATH from the environment.

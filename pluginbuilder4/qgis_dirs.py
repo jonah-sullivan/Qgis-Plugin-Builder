@@ -18,3 +18,12 @@ _qgis_dir_location = {
 deployment_dir = Path.home() / _qgis_dir_location.get(
     platform.system(), _qgis_dir_location["Linux"]
 )
+
+# deployment_dir as written into a generated Makefile. The Makefile is usually
+# committed and published, so the home folder (which normally contains the
+# user's account name) is left as a variable that make reads from the
+# environment. Path.home() uses the same variables.
+_home_variable = "$(USERPROFILE)" if platform.system() == "Windows" else "$(HOME)"
+makefile_deployment_dir = str(
+    Path(_home_variable) / deployment_dir.relative_to(Path.home())
+)

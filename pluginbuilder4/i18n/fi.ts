@@ -33,6 +33,30 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation>QGIS Plugin Builder - {}</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation>Lisäosan hakemistoa ei voitu luoda:
+{}
+
+{}</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation>Lisäosan luonti epäonnistui. Tämä lisäosa on keskeneräinen:
+{}
+Poista kansio ja yritä uudelleen.
+
+{}</translation>
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -67,8 +91,8 @@ p, li { white-space: pre-wrap; }
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the python module name for your plugin. It should be lower case
 underscore separated e.g. photo_linker.</source>
-        <translation>Tämä on laajennuksen python-moduulin nimi. Sen pitäisi olla pienet kirjaimet
-alaviiva erotettuna esim. photo_linker.</translation>
+        <translation>Tämä on lisäosasi Python-moduulin nimi.
+Käytä pieniä kirjaimia ja erota sanat alaviivalla, esim. photo_linker.</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -80,9 +104,8 @@ alaviiva erotettuna esim. photo_linker.</translation>
         <source>A one-liner description of the plugin that appears in the Plugin
 Manager e.g. "The photo linker plugin lets you link photos to
 points."</source>
-        <translation>Yksirivinen kuvaus laajennuksesta, joka näkyy laajennuksessa
-Johtaja mm. "Valokuvien linkityslaajennuksella voit linkittää valokuvia
-pisteitä."</translation>
+        <translation>Lisäosan yksirivinen kuvaus, joka näkyy lisäosien hallinnassa,
+esim. ”Valokuvalinkki-lisäosalla voit linkittää valokuvia pisteisiin.”</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -155,8 +178,8 @@ Acme Corp.</translation>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the name for your plugin that will be displayed in the QGIS
 Plugin Manager and the Plugins menu e.g. Photo Linker</source>
-        <translation>Tämä on laajennuksen nimi, joka näytetään QGIS:ssä
-Plugin Manager ja Plugins-valikko esim. Valokuvalinkki</translation>
+        <translation>Tämä on lisäosasi nimi, joka näkyy QGIS:n lisäosien hallinnassa
+ja lisäosavalikossa, esim. Valokuvalinkki</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -171,9 +194,9 @@ Plugin Manager ja Plugins-valikko esim. Valokuvalinkki</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
+https://semver.org) e.g. 0.1.1</source>
         <translation>Tämän laajennuksen semanttista versiointia käyttävä versio (katso
-http://semver.org) esim. 0.1.1</translation>
+https://semver.org) esim. 0.1.1</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -220,7 +243,7 @@ Sen pitäisi olla CamelCasessa esim. PhotoLinker.</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>About</source>
-        <translation>Noin</translation>
+        <translation>Tietoja lisäosasta</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -406,7 +429,7 @@ Sen pitäisi olla CamelCasessa esim. PhotoLinker.</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Project slug:</source>
-        <translation>Projektin etana:</translation>
+        <translation>Projektin tunniste (slug):</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -477,20 +500,292 @@ Sen pitäisi olla CamelCasessa esim. PhotoLinker.</translation>
         <source>Helper scripts</source>
         <translation type="vanished">Helper-skriptit</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation>Tyyppitarkistus</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation>Lisää QGIS_PLUGIN_TOKEN salaisuudeksi (secret) (hae se osoitteesta plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/, kun lisäosasi on rekisteröity): GitHub → Settings → Secrets and variables → Actions, tai GitLab → Settings → CI/CD → Variables.</translation>
+    </message>
 </context><context>
     <name>ResultsDialogBase</name>
     <message>
         <source>Plugin Builder Results</source>
-        <translation type="vanished">Plugin Builder -tulokset</translation>
+        <translation>Plugin Builder -tulokset</translation>
     </message>
 </context><context>
     <name>dlgSelectTags</name>
     <message>
         <source>Select Tags</source>
-        <translation type="vanished">Valitse Tunnisteet</translation>
+        <translation>Valitse Tunnisteet</translation>
     </message>
     <message>
         <source>Select one or more tags</source>
-        <translation type="vanished">Valitse yksi tai useampi tunniste</translation>
+        <translation>Valitse yksi tai useampi tunniste</translation>
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation>Nimi, joka näkyy ryhmänä työkalupakissa (esim. Esimerkkitarjoaja).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation>esim. Esimerkkitarjoaja</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation>Tarjoajan kuvaus</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation>Algoritmiryhmä</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation>Tarjoajan nimi</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation>Nimi, jonka käyttäjä näkee työkalupakissa (esim. Luo kopio tasosta).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation>esim. Luo kopio tasosta</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation>Työkalupakin haara, jonka alla algoritmi näkyy (esim. Algoritmit vektoritasoille).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation>esim. Algoritmit vektoritasoille</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation>Tarjoajan koko nimi (esim. Esimerkkialgoritmit).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation>esim. Esimerkkialgoritmit</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation>Algoritmin nimi</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation>Valikko</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation>Valitse päävalikko, johon lisäosasi sijoitetaan</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation>Valikkokohdan teksti</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation>Teksti, joka näkyy valikossa lisäosasi nimen alla
+(esim. Linkitä kuvat pisteisiin).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation>esim. Linkitä kuvat pisteisiin</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation>Telakoitavan paneelin alue</translation>
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation>Luo</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation>Seuraava &gt;</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation>GitHub-organisaatio puuttuu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation>Anna GitHub-organisaatiosi tai käyttäjänimesi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation>GitLab-nimiavaruus puuttuu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation>Anna GitLab-ryhmäsi tai käyttäjänimesi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation>Projektin tunniste (slug) puuttuu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation>Anna tietovaraston nimi (projektin slug).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation>Joitakin pakollisia kenttiä puuttuu. Täytä lomake.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation>Versionumeroiden on oltava numeerisia.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation>QGIS:n vähimmäisversion on oltava pienempi kuin enimmäisversion.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation>Luokan nimessä saa olla vain ASCII-merkkejä; nimi on muutettu puolestasi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation>Luokan nimen on oltava CamelCase-muodossa. Välilyönnit eivät ole sallittuja; nimi on muutettu puolestasi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>Luokan nimessä saa olla vain kirjaimia, numeroita ja alaviivoja; nimi on muutettu puolestasi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation>Luokan nimi ei saa alkaa numerolla.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>Moduulin nimessä saa olla vain kirjaimia, numeroita ja alaviivoja; nimi on muutettu puolestasi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation>Moduulin nimi ei saa alkaa numerolla.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation>{} on Pythonin avainsana, eikä sitä voi käyttää nimenä.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation>Tietoja puuttuu tai ne ovat virheellisiä</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation>Tietoja lisäosasta puuttuu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation>Kerro hieman lisäosastasi (tarkoitus, toiminta, vaatimukset jne.).
+
+Voit muuttaa tätä myöhemmin muokkaamalla kohtaa 'about' luodussa metadata.txt-tiedostossa.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation>Virheenseuranta/tietovarasto puuttuu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation>Virheenseuranta ja tietovarasto ovat nyt pakollisia. Voit antaa tähän väliaikaiset arvot, mutta tarvitset kelvolliset arvot ennen kuin lähetät lisäosan QGIS-lisäosien tietovarastoon.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation>Virheelliset URL-osoitteet</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation>Virheenseurannan ja tietovaraston URL-osoitteiden alussa on oltava https://. Käytä täydellistä URL-osoitetta.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation>Valitse laajennuksen hakemisto</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation>Tämä kansio on jo olemassa. Valitse toinen tulostushakemisto tai palaa takaisin ja vaihda moduulin nimi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation>Valitse tulostushakemisto.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation>Tulostushakemistoa ei ole olemassa.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation>Tulostushakemisto on kirjoitussuojattu.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation>Kansio {} on jo olemassa.
+Valitse toinen tulostushakemisto tai palaa takaisin ja vaihda moduulin nimi.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
+        <translation>Virhe</translation>
     </message>
 </context></TS>

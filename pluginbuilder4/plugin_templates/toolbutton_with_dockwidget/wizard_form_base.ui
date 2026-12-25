@@ -40,27 +40,27 @@
      </property>
      <item>
       <property name="text">
-       <string>Plugins</string>
+       <string notr="true">Plugins</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Database</string>
+       <string notr="true">Database</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Raster</string>
+       <string notr="true">Raster</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Vector</string>
+       <string notr="true">Vector</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Web</string>
+       <string notr="true">Web</string>
       </property>
      </item>
     </widget>
@@ -133,22 +133,22 @@ name e.g. Link photos to points.</string>
     <widget class="QComboBox" name="dockwidget_area">
      <item>
       <property name="text">
-       <string>Left</string>
+       <string notr="true">Left</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Right</string>
+       <string notr="true">Right</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Top</string>
+       <string notr="true">Top</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string>Bottom</string>
+       <string notr="true">Bottom</string>
       </property>
      </item>
     </widget>

@@ -104,7 +104,7 @@ Plugin name and required information
   Put your name or company name here---this information is used
   in writing the copyright statement in the source files of your plugin, as well
   as being displayed in the Plugin Installer and on the
-  `QGIS plugin repository <http://plugins.qgis.org/plugins>`_.
+  `QGIS plugin repository <https://plugins.qgis.org/plugins>`_.
 
 **Email address**
   Put an address where users of your plugin can contact you.
@@ -205,7 +205,7 @@ recommended, but not strictly required.
   A stub for adding translated texts to your plugin.
 
 **Help**
-  Creates a `Sphinx <http://sphinx-doc.org>`_ template for generating a HTML help.
+  Creates a `Sphinx <https://sphinx-doc.org>`_ template for generating a HTML help.
   See `Documenting your Plugin`_ for more information.
 
 **Unit tests**
@@ -365,9 +365,10 @@ Once generated, Plugin Builder displays the results:
 .. image:: images/plugin_results.png
 
 The results dialog tells you where your plugin was saved, the location of your
-QGIS plugin directory, and what to do next. This same information is contained
+QGIS plugin directory, and what to do next. The next steps are also contained
 in the ``README.html`` and ``README.txt`` files in your generated plugin
-directory.
+directory. Those files leave out the two locations, because they are paths on
+your computer and the files are usually published with your plugin.
 
 
 .. index:: compiling
@@ -607,7 +608,7 @@ To display the available commands, just enter `pb_tool` on the command line::
       the files and resources used in your plugin. Plugin Builder creates
       a config file when you generate a new plugin template.
 
-      See http://jonah-sullivan.github.io/plugin_build_tool for for an example config
+      See https://jonah-sullivan.github.io/plugin_build_tool for for an example config
       file. You can also use the create command to generate a best-guess config
       file for an existing project, then tweak as needed.
 
@@ -639,7 +640,7 @@ Using the Makefile
    recommended way to compile and deploy your plugin.
 
 The Makefile can be used to compile and deploy your plugin on systems that
-support `GNU make <http://gnu.org/software/make>`_.
+support `GNU make <https://gnu.org/software/make>`_.
 
 
 Documenting your Plugin
@@ -649,7 +650,7 @@ Documenting your Plugin
 .. index:: Plugin; documenting
 .. index:: Sphinx
 
-Plugin Builder optionally creates a `Sphinx <http://sphinx-doc.org>`_ project for you in
+Plugin Builder optionally creates a `Sphinx <https://sphinx-doc.org>`_ project for you in
 the ``help`` subdirectory of your plugin. To build the documentation you will
 need to install Sphinx using `pip <https://pypi.org/project/Sphinx/>`_.
 Once installed, you can build the documentation using ``make doc``, or change
@@ -683,7 +684,7 @@ For an example of writing your documentation using Sphinx, you can
 The Repository
 ============================
 When your plugin is ready to be shared with the QGIS community, upload it to
-the QGIS plugin repository at http://plugins.qgis.org/plugins. Make sure to
+the QGIS plugin repository at https://plugins.qgis.org/plugins. Make sure to
 package it properly in zip format and test the zip before adding it to the
 repository.
 

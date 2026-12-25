@@ -353,6 +353,8 @@ def test_validate_entries_max_version_required(dialog, fill_dialog):
     [
         ("class_name", "my test plugin", "MyTestPlugin"),
         ("class_name", "Plügin", "Plgin"),
+        ("class_name", "My-Plugin!", "MyPlugin"),
+        ("class_name", "my-new plugin", "MynewPlugin"),
         ("module_name", "My-Plugin!", "myplugin"),
     ],
 )
@@ -369,6 +371,60 @@ def test_validate_entries_fixes_names(dialog, fill_dialog, field, value, expecte
         assert dialog.validate_entries() is True
 
 
+def test_validate_entries_lowercases_module_name(dialog, fill_dialog):
+    """Capitals alone are lowercased in the field without stopping the user."""
+    fill_dialog(dialog)
+    dialog.module_name.setText("My_Plugin")
+    with patch("plugin_builder_dialog.QMessageBox.warning") as warn:
+        assert dialog.validate_entries() is True
+    warn.assert_not_called()
+    assert dialog.module_name.text() == "my_plugin"
+
+
+@pytest.mark.parametrize("name", ["3d_viewer", "-3d_viewer"])
+def test_validate_entries_rejects_leading_digit(dialog, fill_dialog, name):
+    """A leading digit is reported each time, and never removed."""
+    fill_dialog(dialog)
+    dialog.module_name.setText(name)
+    for _ in range(2):
+        with patch("plugin_builder_dialog.QMessageBox.warning") as warn:
+            assert dialog.validate_entries() is False
+        assert "must not start with a number" in warn.call_args.args[2]
+        assert dialog.module_name.text() == "3d_viewer"
+    # Digits elsewhere are fine
+    dialog.module_name.setText("viewer_3d")
+    assert dialog.validate_entries() is True
+
+
+@pytest.mark.parametrize(
+    "field, name, problem",
+    [
+        ("class_name", "3DViewer", "must not start with a number"),
+        ("class_name", "None", "None is a Python keyword"),
+        ("module_name", "class", "class is a Python keyword"),
+        ("module_name", "Import", "import is a Python keyword"),
+    ],
+)
+def test_validate_entries_rejects_unusable_names(
+    dialog, fill_dialog, field, name, problem
+):
+    """Names that Python can't use are reported each time until changed."""
+    fill_dialog(dialog)
+    getattr(dialog, field).setText(name)
+    for _ in range(2):
+        with patch("plugin_builder_dialog.QMessageBox.warning") as warn:
+            assert dialog.validate_entries() is False
+        assert problem in warn.call_args.args[2]
+
+
+@pytest.mark.parametrize("name", ["match", "classes", "none"])
+def test_validate_entries_allows_near_keywords(dialog, fill_dialog, name):
+    """Soft keywords and names that only resemble a keyword are importable."""
+    fill_dialog(dialog)
+    dialog.module_name.setText(name)
+    assert dialog.validate_entries() is True
+
+
 def test_validate_about(dialog):
     """validate_about requires non-empty about text."""
     dialog.about.setPlainText("")  # .ui pre-fills a placeholder
@@ -382,7 +438,9 @@ def test_validate_about(dialog):
     "tracker, repository, ok",
     [
         ("https://github.com/o/p/issues", "https://github.com/o/p", True),
-        ("http://example.com/issues", "http://example.com/repo", True),
+        ("https://example.com/issues", "https://example.com/repo", True),
+        ("http://example.com/issues", "https://example.com/repo", False),
+        ("https://example.com/issues", "http://example.com/repo", False),
         ("", "https://github.com/o/p", False),
         ("https://github.com/o/p/issues", "", False),
         ("github.com/o/p/issues", "https://github.com/o/p", False),
@@ -390,7 +448,7 @@ def test_validate_about(dialog):
     ],
 )
 def test_validate_publication(dialog, tracker, repository, ok):
-    """Tracker and repository are required and must be http(s) URLs."""
+    """Tracker and repository are required and must be https URLs."""
     dialog.tracker.setText(tracker)
     dialog.repository.setText(repository)
     with patch("plugin_builder_dialog.QMessageBox.warning") as warn:

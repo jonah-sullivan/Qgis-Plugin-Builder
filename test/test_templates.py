@@ -8,7 +8,7 @@ from plugin_templates import templates
 from plugin_templates.plugin_template import PluginTemplate
 
 # Obtain concrete template instances via the factory so that the nested
-# relative imports (from ...qgis_dirs import deployment_dir) resolve
+# relative imports (from ...qgis_dirs import makefile_deployment_dir) resolve
 # correctly inside the _pluginbuilder synthetic package.
 _templates = templates()
 ToolbuttonWithDialogPluginTemplate = type(_templates[0])

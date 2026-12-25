@@ -22,6 +22,7 @@
 
 from collections.abc import Callable
 from enum import IntEnum
+from keyword import iskeyword
 from pathlib import Path
 from string import capwords
 from typing import Any
@@ -202,7 +203,7 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
             self._populate_ci_fields()
         self.stacked_widget.setCurrentIndex(next_page)
         if next_page == Page.OUTPUT:
-            self.next_button.setText("Generate")
+            self.next_button.setText(self.tr("Generate"))
             if self.output_directory.text() != "":
                 self.show_output_info(self._full_output_path())
 
@@ -211,7 +212,7 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         prev_page = self._prev_page(self._current_page())
         self.stacked_widget.setCurrentIndex(prev_page)
         if prev_page != Page.OUTPUT:
-            self.next_button.setText("Next>")
+            self.next_button.setText(self.tr("Next>"))
 
     def validate_ci_page(self) -> bool:
         """Check the fields that the ticked CI options need are filled in.
@@ -224,22 +225,22 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         ):
             QMessageBox.warning(
                 self,
-                "Missing GitHub organisation",
-                "Please enter your GitHub organisation or username.",
+                self.tr("Missing GitHub organisation"),
+                self.tr("Please enter your GitHub organisation or username."),
             )
             return False
         if self.gitlab_ci_cb.isChecked() and not self.gitlab_namespace.text().strip():
             QMessageBox.warning(
                 self,
-                "Missing GitLab namespace",
-                "Please enter your GitLab group or username.",
+                self.tr("Missing GitLab namespace"),
+                self.tr("Please enter your GitLab group or username."),
             )
             return False
         if not self.project_slug.text().strip():
             QMessageBox.warning(
                 self,
-                "Missing project slug",
-                "Please enter the repository name (project slug).",
+                self.tr("Missing project slug"),
+                self.tr("Please enter the repository name (project slug)."),
             )
             return False
         return True
@@ -253,7 +254,7 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         name starts with "gitlab.".
         """
         url = self.repository.text().strip()
-        cleaned = url.replace("https://", "").replace("http://", "").rstrip("/")
+        cleaned = url.removeprefix("https://").rstrip("/")
         if cleaned.endswith(".git"):
             cleaned = cleaned[:-4]
         parts = cleaned.split("/")
@@ -324,7 +325,10 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
             or self.author.text() == ""
             or self.email_address.text() == ""
         ):
-            message = "Some required fields are missing. Please complete the form.\n"
+            message = (
+                self.tr("Some required fields are missing. Please complete the form.")
+                + "\n"
+            )
 
         def is_valid_version(v: str) -> bool:
             """Return True for a dotted number with 2+ parts, like "4.0"."""
@@ -342,10 +346,13 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
             or not is_valid_version(min_ver)
             or (max_ver and not is_valid_version(max_ver))
         ):
-            message += "Version numbers must be numeric.\n"
+            message += self.tr("Version numbers must be numeric.") + "\n"
 
         elif max_ver and version_tuple(min_ver) >= version_tuple(max_ver):
-            message += "Minimum QGIS version must be less than the maximum version.\n"
+            message += (
+                self.tr("Minimum QGIS version must be less than the maximum version.")
+                + "\n"
+            )
 
         # validate plugin name
         # check that we have only ascii char in class name
@@ -354,31 +361,70 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
                 self.class_name.text().encode("ascii", "ignore").decode("ascii")
             )
             message += (
-                "The Class name must be ASCII characters only, "
-                "the name has been modified for you. \n"
+                self.tr(
+                    "The Class name must be ASCII characters only, "
+                    "the name has been modified for you."
+                )
+                + "\n"
             )
         # check space and force CamelCase
         if " " in str(self.class_name.text()):
             class_name = capwords(str(self.class_name.text()))
             self.class_name.setText(class_name.replace(" ", ""))
             message += (
-                "The Class name must use CamelCase. "
-                "No spaces are allowed; the name has been modified for you."
+                self.tr(
+                    "The Class name must use CamelCase. "
+                    "No spaces are allowed; the name has been modified for you."
+                )
+                + "\n"
             )
+        # remove punctuation, which would break the generated class statement
+        class_name = self.class_name.text()
+        cleaned_class_name = "".join(c for c in class_name if c.isalnum() or c == "_")
+        if cleaned_class_name != class_name:
+            self.class_name.setText(cleaned_class_name)
+            message += (
+                self.tr(
+                    "The Class name must contain only letters, numbers, and "
+                    "underscores; the name has been modified for you."
+                )
+                + "\n"
+            )
+        # A leading digit or a keyword is left for the user to fix, here and in
+        # the module name: dropping the digit could spoil a name like 3DViewer
+        if cleaned_class_name[:1].isdigit():
+            message += self.tr("The Class name must not start with a number.") + "\n"
         # validate module name
         mod_name = str(self.module_name.text())
         cleaned_module_name = "".join(
             c for c in mod_name.lower() if c.isalnum() or c == "_"
         )
+        # Also applied when only the case changed, which needs no warning
+        self.module_name.setText(cleaned_module_name)
         if cleaned_module_name != mod_name.lower():
-            self.module_name.setText(cleaned_module_name)
             message += (
-                "The module name must contain only letters, numbers, and "
-                "underscores; the name has been modified for you.\n"
+                self.tr(
+                    "The module name must contain only letters, numbers, and "
+                    "underscores; the name has been modified for you."
+                )
+                + "\n"
             )
+        # Python can't import a module whose name starts with a digit
+        if cleaned_module_name[:1].isdigit():
+            message += self.tr("The module name must not start with a number.") + "\n"
+        for name in (cleaned_class_name, cleaned_module_name):
+            if iskeyword(name):
+                message += (
+                    self.tr(
+                        "{} is a Python keyword and cannot be used as a name."
+                    ).format(name)
+                    + "\n"
+                )
 
         if message != "":
-            QMessageBox.warning(self, "Information missing or invalid", message)
+            QMessageBox.warning(
+                self, self.tr("Information missing or invalid"), message
+            )
             return False
         if self.last_path:
             self.lbl_full_output_path.setText(
@@ -395,16 +441,18 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
             return True
         QMessageBox.warning(
             self,
-            "Missing About",
-            "Please enter a bit of detail about your plugin "
-            "(purpose, function, requirements, etc.).\n\n"
-            "You can modify this later by editing the 'about' tag in the "
-            "generated metadata.txt file.",
+            self.tr("Missing About"),
+            self.tr(
+                "Please enter a bit of detail about your plugin "
+                "(purpose, function, requirements, etc.).\n\n"
+                "You can modify this later by editing the 'about' tag in the "
+                "generated metadata.txt file."
+            ),
         )
         return False
 
     def validate_publication(self) -> bool:
-        """Check the bug tracker and repository are full http(s) URLs.
+        """Check the bug tracker and repository are full https URLs.
 
         Both are required by plugins.qgis.org.
 
@@ -415,21 +463,23 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         if not url_tracker or not url_repo:
             QMessageBox.warning(
                 self,
-                "Missing Tracker/Repository",
-                "A bug tracker and repository entry are now required. "
-                "You may enter placeholders here, but will need valid "
-                "entries prior to submitting your plugin to the QGIS "
-                "plugin repository.",
+                self.tr("Missing Tracker/Repository"),
+                self.tr(
+                    "A bug tracker and repository entry are now required. "
+                    "You may enter placeholders here, but will need valid "
+                    "entries prior to submitting your plugin to the QGIS "
+                    "plugin repository."
+                ),
             )
             return False
-        if not (
-            url_tracker.startswith("http://") or url_tracker.startswith("https://")
-        ) or not (url_repo.startswith("http://") or url_repo.startswith("https://")):
+        if not (url_tracker.startswith("https://") and url_repo.startswith("https://")):
             QMessageBox.warning(
                 self,
-                "Malformed URL(s)",
-                "Your tracker and repository URLs must begin with http:// or https://. "
-                "Use a fully qualified URL.",
+                self.tr("Malformed URL(s)"),
+                self.tr(
+                    "Your tracker and repository URLs must begin with https://. "
+                    "Use a fully qualified URL."
+                ),
             )
             return False
         return True
@@ -438,7 +488,7 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         """Let the user browse for the output directory, then show where
         the plugin folder will be created."""
         plugin_path = QFileDialog.getExistingDirectory(
-            self, "Select the Directory for your Plugin", self.last_path
+            self, self.tr("Select the Directory for your Plugin"), self.last_path
         )
         self.output_directory.setText(plugin_path)
         full_output = self._full_output_path()
@@ -457,8 +507,12 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         """
         if QFileInfo(str(full_output)).exists():
             self.lbl_full_output_path.setText(
-                str(full_output) + "\nThis folder already exists. Choose another "
-                "output directory, or go back and change the module name."
+                str(full_output)
+                + "\n"
+                + self.tr(
+                    "This folder already exists. Choose another "
+                    "output directory, or go back and change the module name."
+                )
             )
             self.lbl_full_output_path.setStyleSheet(
                 "QLabel { color : red;  font-weight : bold;}"
@@ -477,23 +531,23 @@ class PluginBuilderDialog(QDialog, FORM_CLASS):
         """
         output_dir = self.output_directory.text()
         if not output_dir:
-            msg = "Please select an output directory."
+            msg = self.tr("Please select an output directory.")
         elif not QFileInfo(output_dir).exists():
-            msg = "Your output directory does not exist."
+            msg = self.tr("Your output directory does not exist.")
         elif not QFileInfo(output_dir).isWritable():
-            msg = "Your output directory is write-protected."
+            msg = self.tr("Your output directory is write-protected.")
         elif QFileInfo(str(self._full_output_path())).exists():
             # Never generate into an existing folder: it may hold a plugin
             # the user has since edited
-            msg = (
-                f"The folder {self._full_output_path()} already exists.\n"
+            msg = self.tr(
+                "The folder {} already exists.\n"
                 "Choose another output directory, or go back and change "
                 "the module name."
-            )
+            ).format(self._full_output_path())
         else:
             return True
 
-        QMessageBox.warning(None, "Error", msg)
+        QMessageBox.warning(None, self.tr("Error"), msg)
         return False
 
     def keyPressEvent(self, event: QKeyEvent | None) -> None:  # Qt override

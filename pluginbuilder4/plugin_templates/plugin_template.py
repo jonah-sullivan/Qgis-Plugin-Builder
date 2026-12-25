@@ -88,11 +88,16 @@ class PluginTemplate:
         return {}
 
     def what_next_items_html(
-        self, plugin_path: Path, module_name: str, ui_file: str
+        self, link_prefix: str, module_name: str, ui_file: str
     ) -> str:
-        """Return the "what next" steps shown in the results dialog.
+        """Return the "what next" steps for the results dialog and README.html.
 
-        :param plugin_path: Folder the plugin was generated into.
+        The arguments are inserted as they are, so they must already be
+        HTML-escaped.
+
+        :param link_prefix: Put before a file name to link to that file: the
+            plugin folder's file:/// URL for the dialog, or "" for README.html,
+            which is in the same folder and must not contain local paths.
         :param module_name: The plugin's module name.
         :param ui_file: The plugin's Qt Designer .ui file name, if it has one.
         :returns: HTML <li> items, inserted into a list in results.tmpl.
@@ -104,6 +109,6 @@ class PluginTemplate:
             f"    <li>Create your own custom icon, replacing the default"
             f" <b>icon.png</b>\n"
             f"    <li>Modify your user interface by opening"
-            f' <a href="file:///{plugin_path}/{ui_file}"><b>{ui_file}</b></a>'
+            f' <a href="{link_prefix}{ui_file}"><b>{ui_file}</b></a>'
             f" in Qt Designer"
         )

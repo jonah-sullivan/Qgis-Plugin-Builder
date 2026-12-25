@@ -5,6 +5,7 @@ import importlib.util
 import os
 import platform
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -13,8 +14,14 @@ from unittest.mock import patch
 import pytest
 from plugin_builder import PluginBuilder, copy
 from plugin_builder_dialog import PluginBuilderDialog
-from qgis.core import QgsProviderRegistry
-from qgis_dirs import _qgis_dir_location, deployment_dir
+from plugin_templates.plugin_template import PluginTemplate
+from qgis.core import QgsApplication, QgsProviderRegistry
+from qgis.PyQt.QtCore import QCoreApplication
+from qgis_dirs import (
+    _qgis_dir_location,
+    deployment_dir,
+    makefile_deployment_dir,
+)
 from result_dialog import ResultDialog
 
 
@@ -32,9 +39,9 @@ class FakePluginSpecification:
         self.qgis_maximum_version = "4.99"
         self.title = "A fake plugin"
         self.plugin_version = "1.0.0"
-        self.homepage = "http://fakeqgisplugin.com"
-        self.tracker = "http://github.com/timlinux/fakeplugin/issues"
-        self.repository = "http://github.com/timlinux/fakeplugin/"
+        self.homepage = "https://fakeqgisplugin.com"
+        self.tracker = "https://github.com/timlinux/fakeplugin/issues"
+        self.repository = "https://github.com/timlinux/fakeplugin/"
         self.about = "Fake about text"
         self.tags = "fake, qgis, plugin"
         self.icon = "icon.png"
@@ -130,6 +137,41 @@ def test_prepare_results_html(builder, spec):
     assert template_module_name == "fake_module"
 
 
+def test_results_html_shows_paths_only_in_dialog(builder, spec):
+    """The dialog links to the local folders; README.html leaves them out."""
+    builder.template = PluginTemplate()
+    results, _ = builder._prepare_results_html(spec)
+    readme = (builder.plugin_path / "README.html").read_text(encoding="utf-8")
+
+    ui_file = "fake_module_dialog_base.ui"
+    assert f'href="file:///{builder.plugin_path}"' in results
+    assert f'href="file:///{builder.user_plugin_dir}"' in results
+    assert f'href="file:///{builder.plugin_path}/{ui_file}"' in results
+
+    assert str(builder.plugin_path) not in readme
+    assert builder.user_plugin_dir not in readme
+    assert "file:" not in readme
+    assert f'href="{ui_file}"' in readme
+
+
+def test_results_html_escapes_values(builder, spec, tmp_path):
+    """Markup in the class name or a folder name is shown as text."""
+    markup = '"><img src=x onerror=alert(1)>'
+    spec.template_map["TemplateClass"] = f"Fake{markup}"
+    builder.template = PluginTemplate()
+    builder.plugin_path = tmp_path / f"out{markup}"
+    builder.plugin_path.mkdir()
+    builder.user_plugin_dir = f"/profile{markup}"
+    results, _ = builder._prepare_results_html(spec)
+    readme = (builder.plugin_path / "README.html").read_text(encoding="utf-8")
+
+    for page in (results, readme):
+        assert "<img" not in page
+        assert "Fake&quot;&gt;&lt;img" in page
+    assert "out&quot;&gt;&lt;img" in results
+    assert "/profile&quot;&gt;&lt;img" in results
+
+
 def test_prepare_readme(builder, spec):
     """_prepare_readme writes README.txt with substituted plugin names."""
     builder._prepare_readme(spec, "fake_module")
@@ -138,6 +180,8 @@ def test_prepare_readme(builder, spec):
     content = Path(readme_path).read_text()
     assert "FakePlugin" in content
     assert "fake_module" in content
+    assert str(builder.plugin_path) not in content
+    assert builder.user_plugin_dir not in content
 
 
 def test_prepare_metadata(builder, spec):
@@ -167,6 +211,14 @@ def test_deployment_dir():
     assert deployment_dir.is_absolute()
 
 
+def test_makefile_deployment_dir():
+    """The Makefile's path is deployment_dir with the home folder as a variable."""
+    variable = "USERPROFILE" if platform.system() == "Windows" else "HOME"
+    assert makefile_deployment_dir.startswith(f"$({variable})")
+    expanded = makefile_deployment_dir.replace(f"$({variable})", str(Path.home()))
+    assert expanded == str(deployment_dir)
+
+
 def test_copy_single_file(tmp_path):
     """copy() copies a single file, creating missing parent folders."""
     src = tmp_path / "source.txt"
@@ -185,6 +237,18 @@ def test_copy_directory(tmp_path):
     dest.mkdir()
     copy(src, dest)
     assert (dest / "sub" / "a.txt").read_text() == "a"
+
+
+def test_copy_directory_skips_pycache(tmp_path):
+    """copy() leaves out cached bytecode, which contains local paths."""
+    src = tmp_path / "src"
+    (src / "sub" / "__pycache__").mkdir(parents=True)
+    (src / "sub" / "__pycache__" / "a.pyc").write_bytes(b"cached")
+    (src / "sub" / "a.py").write_text("a")
+    dest = tmp_path / "dest"
+    copy(src, dest)
+    assert (dest / "sub" / "a.py").is_file()
+    assert not (dest / "sub" / "__pycache__").exists()
 
 
 def test_copy_missing_source_raises(tmp_path):
@@ -403,15 +467,17 @@ def generate_plugin(qgis_app, qgis_iface, fill_dialog, run_env, tmp_path, monkey
     """Return a function that runs the wizard for a template and returns the
     generated plugin folder.
 
-    Keyword arguments name dialog checkboxes to set, e.g. mypy_cb=False.
+    module_name replaces the default module name. Other keyword arguments name
+    dialog checkboxes to set, e.g. mypy_cb=False.
     """
 
-    def generate(template_index, **checkboxes):
+    def generate(template_index, module_name="test_plugin", **checkboxes):
         def fake_exec(dlg):
             # Stand in for the user clicking through the wizard and pressing
             # Generate
             dlg.template_cbox.setCurrentIndex(template_index)
             fill_dialog(dlg)
+            dlg.module_name.setText(module_name)
             for widget, text in _SUBFORMS[template_index].items():
                 getattr(dlg.template_subframe, widget).setText(text)
             for checkbox, checked in checkboxes.items():
@@ -421,7 +487,7 @@ def generate_plugin(qgis_app, qgis_iface, fill_dialog, run_env, tmp_path, monkey
 
         monkeypatch.setattr(PluginBuilderDialog, "exec", fake_exec)
         PluginBuilder(qgis_iface).run()
-        return tmp_path / "test_plugin"
+        return tmp_path / module_name.lower()
 
     return generate
 
@@ -456,6 +522,32 @@ def test_run_generates_plugin(generate_plugin, run_env, template_index, extra_fi
         assert leftover is None, f"{leftover.group()} not replaced in {path.name}"
         if path.suffix == ".py":
             compile(text, str(path), "exec")  # raises SyntaxError on bad output
+
+
+@pytest.mark.parametrize("template_index", [0, 1, 2], ids=_TEMPLATE_IDS)
+def test_run_writes_no_local_paths(generate_plugin, run_env, tmp_path, template_index):
+    """No generated file holds a path from the user's computer.
+
+    The files are usually committed and published, and such paths normally
+    contain the user's account name. Only the results dialog shows them.
+    """
+    plugin_dir = generate_plugin(
+        template_index, qgis_plugin_ci_cb=True, gitlab_ci_cb=True
+    )
+
+    makefile = _read_lines(plugin_dir / "Makefile")
+    assert f"QGISDIR={makefile_deployment_dir}" in makefile
+
+    local_paths = [str(tmp_path), str(Path.home())]
+    leaks = [
+        f"{local_path} in {path.relative_to(plugin_dir)}"
+        for path in plugin_dir.rglob("*")
+        if path.is_file()
+        for local_path in local_paths
+        if local_path.encode() in path.read_bytes()
+    ]
+    assert leaks == []
+    assert str(plugin_dir) in run_env[0].web_view.toPlainText()
 
 
 def _read_lines(path):
@@ -525,15 +617,18 @@ def test_run_processing_algorithm_is_usable(generate_plugin):
     assert isinstance(algo.createInstance(), module.TestPluginAlgorithm)
 
 
+@pytest.mark.parametrize("module_name", ["test_plugin", "My_Plugin"])
 @pytest.mark.parametrize("template_index", [0, 1, 2], ids=_TEMPLATE_IDS)
-def test_generated_plugin_tests_pass(generate_plugin, template_index):
+def test_generated_plugin_tests_pass(generate_plugin, template_index, module_name):
     """The test suite shipped in each generated plugin passes as generated.
 
     Runs pytest in a subprocess inside the new plugin, the way a plugin
     author would. Collection warnings are errors, so a template that makes
     pytest mistake a plugin class for a test class fails here too.
+    Capitals in the module name must not make the files and imports differ
+    from the lowercase plugin folder.
     """
-    plugin_dir = generate_plugin(template_index)
+    plugin_dir = generate_plugin(template_index, module_name)
 
     env = {**os.environ, "QT_QPA_PLATFORM": "offscreen"}
     proc = subprocess.run(
@@ -555,6 +650,57 @@ def test_generated_plugin_tests_pass(generate_plugin, template_index):
         timeout=300,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+@pytest.mark.skipif(
+    importlib.util.find_spec("ruff") is None, reason="ruff is not installed"
+)
+@pytest.mark.parametrize("module_name", ["abc", "test_plugin"])
+@pytest.mark.parametrize("template_index", [0, 1, 2], ids=_TEMPLATE_IDS)
+def test_generated_plugin_passes_ruff(generate_plugin, template_index, module_name):
+    """A new plugin has no lint errors under its own Ruff configuration.
+
+    "abc" sorts before the third-party imports, which only passes if Ruff is
+    told that the plugin's own package is first-party.
+    """
+    plugin_dir = generate_plugin(template_index, module_name)
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "ruff", "check", "--no-cache", "."],
+        cwd=plugin_dir,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+@pytest.mark.parametrize("template_index", [0, 1, 2], ids=_TEMPLATE_IDS)
+def test_generated_plugin_loads_matching_translation(
+    generate_plugin, qgis_iface, monkeypatch, template_index
+):
+    """The full locale is tried first, then the language alone."""
+    plugin_dir = generate_plugin(template_index)
+    wizard_i18n = Path(__file__).parent.parent / "pluginbuilder4" / "i18n"
+    (plugin_dir / "i18n").mkdir(exist_ok=True)
+    for name in ("fi", "pt", "pt_BR"):
+        shutil.copy(wizard_i18n / f"{name}.qm", plugin_dir / "i18n")
+
+    monkeypatch.syspath_prepend(str(plugin_dir.parent))
+    # Forget the imported plugin again, as every test generates the same name
+    with patch.dict(sys.modules):
+        package = importlib.import_module(plugin_dir.name)
+
+    # Filipino (fil) must not load the Finnish (fi) file
+    expected_files = {"pt_BR": "pt_BR", "pt_PT": "pt", "fil_PH": None}
+    for locale, expected in expected_files.items():
+        monkeypatch.setattr(QgsApplication, "locale", lambda value=locale: value)
+        plugin = package.classFactory(qgis_iface)
+        translator = getattr(plugin, "translator", None)
+        if translator is not None:
+            QCoreApplication.removeTranslator(translator)
+        loaded = Path(translator.filePath()).stem if translator else None
+        assert loaded == expected, locale
 
 
 # ---------------------------------------------------------------------------

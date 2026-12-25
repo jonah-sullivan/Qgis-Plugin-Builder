@@ -23,7 +23,7 @@
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ...qgis_dirs import deployment_dir
+from ...qgis_dirs import makefile_deployment_dir
 from ..plugin_template import PluginTemplate
 
 if TYPE_CHECKING:
@@ -66,7 +66,7 @@ class ToolbuttonWithDialogPluginTemplate(PluginTemplate):
             "TemplatePyFiles": f"{m}_dialog.py",
             "TemplateUiFiles": ui_file,
             "TemplateExtraFiles": "icon.png",
-            "TemplateQGISDir": str(deployment_dir),
+            "TemplateQGISDir": makefile_deployment_dir,
             # Metadata
             "TemplateHasProcessingProvider": False,
             # Menu

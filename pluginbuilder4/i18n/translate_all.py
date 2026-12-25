@@ -12,17 +12,18 @@ import defusedxml.ElementTree as ET  # noqa: N817
 
 # File suffix -> Google Translate target language code
 LANG_MAP = {
+    "de": "de",
     "fr": "fr",
     "es": "es",
     "it": "it",
     "pt": "pt",
-    "br": "pt-BR",
+    "pt_BR": "pt-BR",
     "nl": "nl",
     "pl": "pl",
     "ru": "ru",
     "ja": "ja",
     "zh": "zh-CN",
-    "dk": "da",
+    "da": "da",
     "sv": "sv",
     "fi": "fi",
     "cs": "cs",
@@ -89,11 +90,13 @@ def translate(text: str, target: str, retries: int = 3) -> str:
 
 
 def process_file(ts_path: Path, target: str) -> None:
-    """Fill in the untranslated messages of a Qt .ts file, in place.
+    """Fill in the empty messages of a Qt .ts file, in place.
 
-    Messages that are already translated are left alone, and strings that
-    must stay verbatim (see should_skip()) are copied unchanged. A string
-    that fails to translate is reported and left untranslated.
+    Messages that have any text are left alone, even if marked unfinished:
+    that is how Qt Linguist saves a translator's unconfirmed draft. Strings
+    that must stay verbatim (see should_skip()) are copied unchanged. A string
+    that fails to translate is reported and left untranslated. The file is
+    only written if something was filled in.
     """
     print(f"  {ts_path.name} -> {target}", flush=True)
     tree = ET.parse(ts_path)
@@ -110,11 +113,9 @@ def process_file(ts_path: Path, target: str) -> None:
                 continue
 
             src_text = source.text or ""
-            trans_text = translation.text or ""
-            trans_type = translation.get("type", "")
 
-            # Skip already-translated entries
-            if trans_text and trans_type != "unfinished":
+            # Skip finished translations and drafts
+            if translation.text:
                 continue
 
             if should_skip(src_text):
@@ -130,12 +131,16 @@ def process_file(ts_path: Path, target: str) -> None:
             translation.attrib.pop("type", None)
             count += 1
 
+    if count == 0:
+        print("    Nothing to translate", flush=True)
+        return
+
     tree.write(ts_path, encoding="unicode", xml_declaration=False)
 
     # Prepend standard XML declaration manually to match Qt Linguist format
     content = ts_path.read_text(encoding="utf-8")
     ts_path.write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE TS>\n' + content,
+        '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE TS>\n' + content + "\n",
         encoding="utf-8",
     )
 

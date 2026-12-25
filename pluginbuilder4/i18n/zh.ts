@@ -33,6 +33,30 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation>QGIS 插件生成器 - {}</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation>无法创建插件目录：
+{}
+
+{}</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation>插件生成失败。以下插件不完整：
+{}
+请删除该文件夹，然后重试。
+
+{}</translation>
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -67,22 +91,21 @@ p, li { white-space: pre-wrap; }
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the python module name for your plugin. It should be lower case
 underscore separated e.g. photo_linker.</source>
-        <translation>这是您的插件的 python 模块名称。应该是小写
-下划线分隔，例如照片_链接器。</translation>
+        <translation>这是您的插件的 Python 模块名称。
+请使用小写字母，并用下划线分隔单词，例如 photo_linker。</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>e.g. photo_linker</source>
-        <translation>例如照片链接器</translation>
+        <translation>例如 photo_linker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>A one-liner description of the plugin that appears in the Plugin
 Manager e.g. "The photo linker plugin lets you link photos to
 points."</source>
-        <translation>插件中出现的插件的一行描述
-经理例如“照片链接器插件可让您将照片链接到
-点。”</translation>
+        <translation>显示在插件管理器中的插件单行描述，
+例如“照片链接器插件可让您将照片链接到点。”</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -109,7 +132,7 @@ Acme Corp.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Class name</source>
-        <translation>班级名称</translation>
+        <translation>类名</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -155,8 +178,8 @@ Acme Corp.</source>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the name for your plugin that will be displayed in the QGIS
 Plugin Manager and the Plugins menu e.g. Photo Linker</source>
-        <translation>这是将在 QGIS 中显示的插件的名称
-插件管理器和插件菜单，例如照片链接器</translation>
+        <translation>这是您的插件的名称，将显示在 QGIS 插件管理器
+和插件菜单中，例如照片链接器</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -171,9 +194,9 @@ Plugin Manager and the Plugins menu e.g. Photo Linker</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
+https://semver.org) e.g. 0.1.1</source>
         <translation>该插件的版本使用语义版本控制（请参阅
-http://semver.org）例如0.1.1</translation>
+https://semver.org）例如0.1.1</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -190,12 +213,12 @@ http://semver.org）例如0.1.1</translation>
         <source>This is the Python class name for your plugin.
 It should be in CamelCase e.g. PhotoLinker.</source>
         <translation>这是您的插件的 Python 类名称。
-它应该采用驼峰式命名法，例如照片链接器。</translation>
+它应该采用驼峰式命名法，例如 PhotoLinker。</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>e.g. PhotoLinker</source>
-        <translation>例如照片链接器</translation>
+        <translation>例如 PhotoLinker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -406,7 +429,7 @@ It should be in CamelCase e.g. PhotoLinker.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Project slug:</source>
-        <translation>项目块：</translation>
+        <translation>项目标识（slug）：</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -477,20 +500,292 @@ It should be in CamelCase e.g. PhotoLinker.</source>
         <source>Helper scripts</source>
         <translation type="vanished">帮助脚本</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation>类型检查</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation>将 QGIS_PLUGIN_TOKEN 添加为密钥（secret） (获取地址： plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/, 插件注册后): GitHub → Settings → Secrets and variables → Actions, 或 GitLab → Settings → CI/CD → Variables.</translation>
+    </message>
 </context><context>
     <name>ResultsDialogBase</name>
     <message>
         <source>Plugin Builder Results</source>
-        <translation type="vanished">插件生成器结果</translation>
+        <translation>插件生成器结果</translation>
     </message>
 </context><context>
     <name>dlgSelectTags</name>
     <message>
         <source>Select Tags</source>
-        <translation type="vanished">选择标签</translation>
+        <translation>选择标签</translation>
     </message>
     <message>
         <source>Select one or more tags</source>
-        <translation type="vanished">选择一个或多个标签</translation>
+        <translation>选择一个或多个标签</translation>
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation>将在工具箱中显示为分组的名称(例如：示例提供者)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation>例如：示例提供者</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation>提供者描述</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation>算法组</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation>提供者名称</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation>用户在工具箱中看到的名称(例如：创建图层副本)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation>例如：创建图层副本</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation>算法在工具箱中所属的分支(例如：矢量图层算法)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation>例如：矢量图层算法</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation>提供者的全名(例如：示例算法)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation>例如：示例算法</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation>算法名称</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation>选择插件所在的主菜单</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation>菜单项文本</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation>将在菜单中显示于插件名称下方的文本
+(例如：将照片链接到点)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation>例如：将照片链接到点</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation>停靠窗口区域</translation>
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation>产生</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation>下一页&gt;</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation>缺少 GitHub 组织</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation>请输入您的 GitHub 组织或用户名。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation>缺少 GitLab 命名空间</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation>请输入您的 GitLab 群组或用户名。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation>缺少项目标识（slug）</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation>请输入存储库名称（项目 slug）。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation>部分必填字段未填写。请完成表单。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation>版本号必须为数字。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation>QGIS 最低版本必须低于最高版本。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation>类名只能包含 ASCII 字符；已自动为您修改名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation>类名必须使用 CamelCase 格式。不允许使用空格；已自动为您修改名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>类名只能包含字母、数字和下划线；已自动为您修改名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation>类名不能以数字开头。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>模块名称只能包含字母、数字和下划线；已自动为您修改名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation>模块名称不能以数字开头。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation>{} 是 Python 关键字，不能用作名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation>信息缺失或无效</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation>缺少“关于”内容</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation>请输入一些有关插件的详细信息（用途、功能、要求等）。
+
+您以后可以编辑生成的 metadata.txt 文件中的 'about' 条目来修改。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation>缺少错误追踪器/存储库</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation>错误追踪器和存储库现在为必填项。您可以在此输入临时值，但在将插件提交到 QGIS 插件存储库之前需要提供有效值。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation>URL 格式不正确</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation>错误追踪器和存储库的 URL 必须以 https:// 开头。请使用完整的 URL。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation>选择您的插件的目录</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation>此文件夹已存在。请选择其他输出目录，或返回并更改模块名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation>请选择输出目录。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation>输出目录不存在。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation>输出目录受写保护。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation>文件夹 {} 已存在。
+请选择其他输出目录，或返回并更改模块名称。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
+        <translation>错误</translation>
     </message>
 </context></TS>

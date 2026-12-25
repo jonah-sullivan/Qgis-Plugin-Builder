@@ -33,6 +33,23 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation type="unfinished" />
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -162,7 +179,7 @@ Plugin Manager and the Plugins menu e.g. Photo Linker</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
+https://semver.org) e.g. 0.1.1</source>
         <translation type="unfinished" />
     </message>
     <message>
@@ -440,6 +457,274 @@ It should be in CamelCase e.g. PhotoLinker.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Your plugin will be created in the selected location, using the module name for the name of the subdirectory.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation type="unfinished" />
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation type="unfinished" />
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
         <translation type="unfinished" />
     </message>
 </context></TS>

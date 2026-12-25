@@ -33,6 +33,30 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation>QGIS プラグイン ビルダー - {}</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation>プラグインのディレクトリを作成できませんでした:
+{}
+
+{}</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation>プラグインの生成に失敗しました。次のプラグインは不完全です:
+{}
+このフォルダを削除して、もう一度お試しください。
+
+{}</translation>
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -67,22 +91,21 @@ p, li { white-space: pre-wrap; }
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the python module name for your plugin. It should be lower case
 underscore separated e.g. photo_linker.</source>
-        <translation>これはプラグインの Python モジュール名です。小文字である必要があります
-アンダースコアで区切る例:写真_リンカー。</translation>
+        <translation>これはプラグインの Python モジュール名です。
+小文字を使い、単語をアンダースコアで区切ってください（例: photo_linker）。</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>e.g. photo_linker</source>
-        <translation>例えば写真リンカー</translation>
+        <translation>例: photo_linker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>A one-liner description of the plugin that appears in the Plugin
 Manager e.g. "The photo linker plugin lets you link photos to
 points."</source>
-        <translation>プラグインに表示されるプラグインの簡潔な説明
-マネージャー 例: 「フォト リンカー プラグインを使用すると、写真をリンクできます
-ポイント。」</translation>
+        <translation>プラグインマネージャに表示される、プラグインの 1 行の説明です。
+例: 「フォトリンカープラグインを使うと、写真をポイントにリンクできます。」</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -94,7 +117,7 @@ points."</source>
         <source>Your name or company name (used in the copyright header) e.g.
 Acme Corp.</source>
         <translation>あなたの名前または会社名（著作権ヘッダーで使用されます）。
-アクメ株式会社</translation>
+例: Acme Corp.</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -155,8 +178,8 @@ Acme Corp.</source>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the name for your plugin that will be displayed in the QGIS
 Plugin Manager and the Plugins menu e.g. Photo Linker</source>
-        <translation>これは、QGIS に表示されるプラグインの名前です。
-プラグイン マネージャーとプラグイン メニュー (例:フォトリンカー</translation>
+        <translation>これはプラグインの名前です。QGIS のプラグインマネージャと
+プラグインメニューに表示されます。例: フォトリンカー</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -171,9 +194,9 @@ Plugin Manager and the Plugins menu e.g. Photo Linker</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
-        <translation>セマンティック バージョニングを使用したこのプラグインのバージョン (「
-http://semver.org) 例: 0.1.1</translation>
+https://semver.org) e.g. 0.1.1</source>
+        <translation>このプラグインのバージョン。セマンティックバージョニングを使用します
+（https://semver.org を参照）。例: 0.1.1</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -190,12 +213,12 @@ http://semver.org) 例: 0.1.1</translation>
         <source>This is the Python class name for your plugin.
 It should be in CamelCase e.g. PhotoLinker.</source>
         <translation>これはプラグインの Python クラス名です。
-キャメルケースである必要があります。フォトリンカー。</translation>
+キャメルケースである必要があります。例: PhotoLinker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>e.g. PhotoLinker</source>
-        <translation>例えばフォトリンカー</translation>
+        <translation>例: PhotoLinker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -220,7 +243,7 @@ It should be in CamelCase e.g. PhotoLinker.</source>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>About</source>
-        <translation>について</translation>
+        <translation>概要</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -477,20 +500,292 @@ It should be in CamelCase e.g. PhotoLinker.</source>
         <source>Helper scripts</source>
         <translation type="vanished">ヘルパースクリプト</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation>型チェック</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation>QGIS_PLUGIN_TOKEN をシークレットとして追加してください (取得先: plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/, プラグインの登録後): GitHub → Settings → Secrets and variables → Actions, または GitLab → Settings → CI/CD → Variables.</translation>
+    </message>
 </context><context>
     <name>ResultsDialogBase</name>
     <message>
         <source>Plugin Builder Results</source>
-        <translation type="vanished">プラグインビルダーの結果</translation>
+        <translation>プラグインビルダーの結果</translation>
     </message>
 </context><context>
     <name>dlgSelectTags</name>
     <message>
         <source>Select Tags</source>
-        <translation type="vanished">タグの選択</translation>
+        <translation>タグの選択</translation>
     </message>
     <message>
         <source>Select one or more tags</source>
-        <translation type="vanished">1 つ以上のタグを選択してください</translation>
+        <translation>1 つ以上のタグを選択してください</translation>
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation>ツールボックスにグループとして表示される名前(例: サンプルプロバイダ)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation>例: サンプルプロバイダ</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation>プロバイダの説明</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation>アルゴリズムグループ</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation>プロバイダ名</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation>ツールボックスでユーザーに表示される名前(例: レイヤのコピーを作成)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation>例: レイヤのコピーを作成</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation>アルゴリズムが表示されるツールボックスの階層(例: ベクタレイヤ用アルゴリズム)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation>例: ベクタレイヤ用アルゴリズム</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation>プロバイダの正式名称(例: サンプルアルゴリズム)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation>例: サンプルアルゴリズム</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation>アルゴリズム名</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation>プラグインを配置するメインメニューを選択してください</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation>メニュー項目のテキスト</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation>メニューのプラグイン名の下に表示されるテキスト
+(例: 写真をポイントにリンク)。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation>例: 写真をポイントにリンク</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation>ドックウィジェットの領域</translation>
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation>生成する</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation>次へ &gt;</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation>GitHub 組織が未入力です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation>GitHub の組織名またはユーザー名を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation>GitLab 名前空間が未入力です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation>GitLab のグループ名またはユーザー名を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation>プロジェクトのスラッグが未入力です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation>リポジトリ名（プロジェクトのスラッグ）を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation>必須項目が入力されていません。フォームをすべて入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation>バージョン番号は数値で入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation>QGIS の最小バージョンは最大バージョンより小さくする必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation>クラス名に使用できるのは ASCII 文字のみです。名前は自動的に修正されました。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation>クラス名は CamelCase で入力してください。スペースは使用できません。名前は自動的に修正されました。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>クラス名に使用できるのは文字、数字、アンダースコアのみです。名前は自動的に修正されました。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation>クラス名の先頭に数字は使用できません。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>モジュール名に使用できるのは文字、数字、アンダースコアのみです。名前は自動的に修正されました。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation>モジュール名の先頭に数字は使用できません。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation>{} は Python のキーワードのため、名前として使用できません。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation>情報が不足しているか無効です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation>「概要」が未入力です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation>プラグインについて少し詳しく入力してください（目的、機能、要件など）。
+
+後で、生成された metadata.txt ファイルの 'about' の項目を編集して変更できます。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation>バグトラッカー/リポジトリが未入力です</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation>バグトラッカーとリポジトリは必須になりました。ここでは仮の値を入力できますが、プラグインを QGIS プラグインリポジトリに登録する前に有効な値が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation>URL の形式が正しくありません</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation>バグトラッカーとリポジトリの URL は https:// で始まる必要があります。完全な URL を使用してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation>プラグインのディレクトリを選択します</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation>このフォルダは既に存在します。別の出力ディレクトリを選択するか、前に戻ってモジュール名を変更してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation>出力ディレクトリを選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation>出力ディレクトリが存在しません。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation>出力ディレクトリは書き込み禁止です。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation>フォルダ {} は既に存在します。
+別の出力ディレクトリを選択するか、前に戻ってモジュール名を変更してください。</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
+        <translation>エラー</translation>
     </message>
 </context></TS>

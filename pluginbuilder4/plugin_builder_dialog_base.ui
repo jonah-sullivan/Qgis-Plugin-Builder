@@ -435,7 +435,7 @@ Plugin Manager and the Plugins menu e.g. Photo Linker</string>
          </property>
          <property name="toolTip">
           <string>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</string>
+https://semver.org) e.g. 0.1.1</string>
          </property>
          <property name="text">
           <string>0.1</string>

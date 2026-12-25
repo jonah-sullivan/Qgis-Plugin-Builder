@@ -46,7 +46,9 @@ class PluginSpecification:
         self.class_name: str = str(dialog.class_name.text())
         self.author: str = dialog.author.text()
         self.description: str = dialog.description.text()
-        self.module_name: str = dialog.module_name.text()
+        # Lowercase like the plugin folder: the generated code imports the
+        # package by this name, and imports are case-sensitive
+        self.module_name: str = dialog.module_name.text().lower()
         self.email_address: str = dialog.email_address.text()
         self.qgis_minimum_version: str = dialog.qgis_minimum_version.text()
         self.qgis_maximum_version: str = dialog.qgis_maximum_version.text()

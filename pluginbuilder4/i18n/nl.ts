@@ -33,6 +33,30 @@
         <source>QGIS Plugin Builder - {}</source>
         <translation>Bouwer van plug-ins voor QGIS - {}</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Could not create plugin directory:
+{}
+
+{}</source>
+        <translation>Kan de map voor de plug-in niet maken:
+{}
+
+{}</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder.py" line="0" />
+        <source>Plugin generation failed, so the plugin in
+{}
+is incomplete. Delete that folder and try again.
+
+{}</source>
+        <translation>Het genereren van de plug-in is mislukt. Deze plug-in is onvolledig:
+{}
+Verwijder die map en probeer het opnieuw.
+
+{}</translation>
+    </message>
 </context><context>
     <name>PluginBuilderDialogBase</name>
     <message>
@@ -67,8 +91,8 @@ p, li { white-space: pre-wrap; }
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the python module name for your plugin. It should be lower case
 underscore separated e.g. photo_linker.</source>
-        <translation>Dit is de Python-modulenaam voor uw plug-in. Het moet in kleine letters zijn
-onderstrepen gescheiden, b.v. foto_linker.</translation>
+        <translation>Dit is de naam van de Python-module voor uw plug-in.
+Gebruik kleine letters en scheid woorden met een onderstrepingsteken, bijv. foto_linker.</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -80,9 +104,8 @@ onderstrepen gescheiden, b.v. foto_linker.</translation>
         <source>A one-liner description of the plugin that appears in the Plugin
 Manager e.g. "The photo linker plugin lets you link photos to
 points."</source>
-        <translation>Een oneliner-beschrijving van de plug-in die in de plug-in verschijnt
-Beheerder b.v. "Met de plug-in voor fotolinkers kun je foto's koppelen aan
-punten."</translation>
+        <translation>Een beschrijving van de plug-in in één regel, die in Plug-inbeheer verschijnt,
+bijv. "Met de plug-in Fotolinker kunt u foto's aan punten koppelen."</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -109,7 +132,7 @@ Acme Corp.</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Class name</source>
-        <translation>Naam van de klas</translation>
+        <translation>Klassenaam</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -155,8 +178,8 @@ Acme Corp.</translation>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>This is the name for your plugin that will be displayed in the QGIS
 Plugin Manager and the Plugins menu e.g. Photo Linker</source>
-        <translation>Dit is de naam voor uw plug-in die zal worden weergegeven in QGIS
-Plug-in Manager en het Plug-ins-menu, b.v. Fotolinker</translation>
+        <translation>Dit is de naam van uw plug-in die wordt weergegeven in Plug-inbeheer
+van QGIS en in het plug-inmenu, bijv. Fotolinker</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -171,9 +194,9 @@ Plug-in Manager en het Plug-ins-menu, b.v. Fotolinker</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>The version of this plugin using semantic versioning (see
-http://semver.org) e.g. 0.1.1</source>
+https://semver.org) e.g. 0.1.1</source>
         <translation>De versie van deze plug-in die semantisch versiebeheer gebruikt (zie
-http://semver.org) b.v. 0.1.1</translation>
+https://semver.org) b.v. 0.1.1</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -406,7 +429,7 @@ Het zou in CamelCase moeten staan, b.v. FotoLinker.</translation>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
         <source>Project slug:</source>
-        <translation>Projectslak:</translation>
+        <translation>Projectslug:</translation>
     </message>
     <message>
         <location filename="../plugin_builder_dialog_base.ui" line="0" />
@@ -477,20 +500,292 @@ Het zou in CamelCase moeten staan, b.v. FotoLinker.</translation>
         <source>Helper scripts</source>
         <translation type="vanished">Helper-scripts</translation>
     </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Type Checking</source>
+        <translation>Typecontrole</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog_base.ui" line="0" />
+        <source>Add QGIS_PLUGIN_TOKEN as a secret (get it at plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/ once your plugin is registered): GitHub → Settings → Secrets and variables → Actions, or GitLab → Settings → CI/CD → Variables.</source>
+        <translation>Voeg QGIS_PLUGIN_TOKEN toe als secret (verkrijgbaar op plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/, zodra uw plug-in is geregistreerd): GitHub → Settings → Secrets and variables → Actions, of GitLab → Settings → CI/CD → Variables.</translation>
+    </message>
 </context><context>
     <name>ResultsDialogBase</name>
     <message>
         <source>Plugin Builder Results</source>
-        <translation type="vanished">Resultaten van plug-inbuilder</translation>
+        <translation>Resultaten van plug-inbuilder</translation>
     </message>
 </context><context>
     <name>dlgSelectTags</name>
     <message>
         <source>Select Tags</source>
-        <translation type="vanished">Selecteer Labels</translation>
+        <translation>Selecteer Labels</translation>
     </message>
     <message>
         <source>Select one or more tags</source>
-        <translation type="vanished">Selecteer een of meer tags</translation>
+        <translation>Selecteer een of meer tags</translation>
+    </message>
+</context><context>
+    <name>Frame</name>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the name that will appear on the toolbox group e.g. Example provider.</source>
+        <translation>Naam die als groep in de toolbox verschijnt (bijv. Voorbeeldprovider).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example provider</source>
+        <translation>bijv. Voorbeeldprovider</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider description</source>
+        <translation>Beschrijving van de provider</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm group</source>
+        <translation>Algoritmegroep</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Provider name</source>
+        <translation>Naam van de provider</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The name that the user will see in the toolbox e.g. Create copy of layer.</source>
+        <translation>Naam die de gebruiker in de toolbox ziet (bijv. Kopie van laag maken).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Create copy of layer</source>
+        <translation>bijv. Kopie van laag maken</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>The branch of the toolbox under which the algorithm will appear e.g. Algorithms for vector layers.</source>
+        <translation>Tak van de toolbox waaronder het algoritme verschijnt (bijv. Algoritmen voor vectorlagen).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Algorithms for vector layers</source>
+        <translation>bijv. Algoritmen voor vectorlagen</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>This is the providers full name. e.g. Example algorithms.</source>
+        <translation>Volledige naam van de provider (bijv. Voorbeeldalgoritmen).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>e.g. Example algorithms</source>
+        <translation>bijv. Voorbeeldalgoritmen</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/processing_provider/wizard_form_base.ui" line="0" />
+        <source>Algorithm name</source>
+        <translation>Naam van het algoritme</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Choose the main menu where your plugin will reside</source>
+        <translation>Kies het hoofdmenu waarin uw plug-in komt te staan</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>Text for the menu item</source>
+        <translation>Tekst voor het menu-item</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>This is the text that will appear in the menu under your Plugin
+name e.g. Link photos to points.</source>
+        <translation>Tekst die in het menu onder de naam van uw plug-in verschijnt
+(bijv. Foto's aan punten koppelen).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>e.g. Link photos to points</source>
+        <translation>bijv. Foto's aan punten koppelen</translation>
+    </message>
+    <message>
+        <location filename="../plugin_templates/toolbutton_with_dockwidget/wizard_form_base.ui" line="0" />
+        <source>DockWidget Area</source>
+        <translation>Gebied voor het dockwidget</translation>
+    </message>
+</context><context>
+    <name>PluginBuilderDialog</name>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Generate</source>
+        <translation>Genereer</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Next&gt;</source>
+        <translation>Volgende &gt;</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitHub organisation</source>
+        <translation>GitHub-organisatie ontbreekt</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitHub organisation or username.</source>
+        <translation>Voer uw GitHub-organisatie of gebruikersnaam in.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing GitLab namespace</source>
+        <translation>GitLab-naamruimte ontbreekt</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter your GitLab group or username.</source>
+        <translation>Voer uw GitLab-groep of gebruikersnaam in.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing project slug</source>
+        <translation>Projectslug ontbreekt</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter the repository name (project slug).</source>
+        <translation>Voer de naam van de repository in (projectslug).</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Some required fields are missing. Please complete the form.</source>
+        <translation>Sommige verplichte velden ontbreken. Vul het formulier volledig in.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Version numbers must be numeric.</source>
+        <translation>Versienummers moeten numeriek zijn.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Minimum QGIS version must be less than the maximum version.</source>
+        <translation>De minimale QGIS-versie moet lager zijn dan de maximale versie.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must be ASCII characters only, the name has been modified for you.</source>
+        <translation>De klassenaam mag alleen ASCII-tekens bevatten; de naam is voor u aangepast.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must use CamelCase. No spaces are allowed; the name has been modified for you.</source>
+        <translation>De klassenaam moet in CamelCase staan. Spaties zijn niet toegestaan; de naam is voor u aangepast.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>De klassenaam mag alleen letters, cijfers en onderstrepingstekens bevatten; de naam is voor u aangepast.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The Class name must not start with a number.</source>
+        <translation>De klassenaam mag niet met een cijfer beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must contain only letters, numbers, and underscores; the name has been modified for you.</source>
+        <translation>De modulenaam mag alleen letters, cijfers en onderstrepingstekens bevatten; de naam is voor u aangepast.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The module name must not start with a number.</source>
+        <translation>De modulenaam mag niet met een cijfer beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>{} is a Python keyword and cannot be used as a name.</source>
+        <translation>{} is een Python-sleutelwoord en kan niet als naam worden gebruikt.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Information missing or invalid</source>
+        <translation>Informatie ontbreekt of is ongeldig</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing About</source>
+        <translation>‘Over’ ontbreekt</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please enter a bit of detail about your plugin (purpose, function, requirements, etc.).
+
+You can modify this later by editing the 'about' tag in the generated metadata.txt file.</source>
+        <translation>Voer wat details over uw plug-in in (doel, functie, vereisten, enz.).
+
+U kunt dit later wijzigen door het item 'about' in het gegenereerde bestand metadata.txt te bewerken.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Missing Tracker/Repository</source>
+        <translation>Bugtracker/repository ontbreekt</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>A bug tracker and repository entry are now required. You may enter placeholders here, but will need valid entries prior to submitting your plugin to the QGIS plugin repository.</source>
+        <translation>Een bugtracker en een repository zijn nu verplicht. U mag hier tijdelijke waarden invoeren, maar u hebt geldige waarden nodig voordat u uw plug-in bij de QGIS-plug-inrepository indient.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Malformed URL(s)</source>
+        <translation>Ongeldige URL('s)</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your tracker and repository URLs must begin with https://. Use a fully qualified URL.</source>
+        <translation>De URL's van de bugtracker en de repository moeten met https:// beginnen. Gebruik een volledige URL.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Select the Directory for your Plugin</source>
+        <translation>Selecteer de map voor uw plug-in</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>This folder already exists. Choose another output directory, or go back and change the module name.</source>
+        <translation>Deze map bestaat al. Kies een andere uitvoermap, of ga terug en wijzig de modulenaam.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Please select an output directory.</source>
+        <translation>Selecteer een uitvoermap.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory does not exist.</source>
+        <translation>De uitvoermap bestaat niet.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Your output directory is write-protected.</source>
+        <translation>De uitvoermap is beveiligd tegen schrijven.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>The folder {} already exists.
+Choose another output directory, or go back and change the module name.</source>
+        <translation>De map {} bestaat al.
+Kies een andere uitvoermap, of ga terug en wijzig de modulenaam.</translation>
+    </message>
+    <message>
+        <location filename="../plugin_builder_dialog.py" line="0" />
+        <source>Error</source>
+        <translation>Fout</translation>
     </message>
 </context></TS>
